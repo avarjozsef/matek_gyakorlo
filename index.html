@@ -534,6 +534,10 @@
 
     const numberPool = document.getElementById('numberPool');
 
+    // Audio element for correct answer sound
+
+    const correctSound = new Audio('kitt1.wav');
+
 
 
     // Initialize
@@ -995,6 +999,16 @@
         feedbackDiv.textContent = message;
 
         feedbackDiv.className = 'feedback ' + type;
+
+        // Play sound for correct answer
+
+        if (type === 'correct') {
+
+            correctSound.currentTime = 0; // Rewind to start
+
+            correctSound.play().catch(e => console.log('Audio play failed:', e));
+
+        }
 
     }
 
