@@ -1,130 +1,972 @@
-<!DOCTYPE html>
-<html lang="hu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matematikai Feladatgyakorló</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="container">
-        <!-- Bal oldali menü (Sidebar) -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h2>Feladattípusok</h2>
-                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menü bezárása">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <nav class="sidebar-nav">
-                <ul class="exercise-types">
-                    <li class="exercise-type active" data-type="substitution">
-                        <span class="type-number">1.</span>
-                        <span class="type-name">Behelyettesítés</span>
-                    </li>
-                    <li class="exercise-type" data-type="addition">
-                        <span class="type-number">2.</span>
-                        <span class="type-name">Összeadás</span>
-                    </li>
-                    <li class="exercise-type" data-type="subtraction">
-                        <span class="type-number">3.</span>
-                        <span class="type-name">Kivonás</span>
-                    </li>
-                </ul>
-            </nav>
-            <div class="sidebar-footer">
-                <div class="range-settings" id="rangeSettings">
-                    <label for="minNumber">Minimum:</label>
-                    <input type="number" id="minNumber" value="1" min="0" max="1000">
-                    <label for="maxNumber">Maximum:</label>
-                    <input type="number" id="maxNumber" value="100" min="1" max="1000">
-                </div>
-            </div>
-        </aside>
 
-        <!-- Fő tartalom -->
-        <main class="main-content">
-            <!-- Mobil menü gomb -->
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü megnyitása">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
+<meta charset="UTF-8">
 
-            <header class="main-header">
-                <h1 id="exerciseTitle">Behelyettesítési feladatok</h1>
-                <p class="subtitle" id="exerciseDescription">Helyettesítsd be a számokat a kifejezésbe és számold ki az értéket!</p>
-            </header>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            <!-- Beállítások panel -->
-            <section class="settings-panel" id="settingsPanel">
-                <div class="settings-row">
-                    <div class="setting-group">
-                        <label for="difficulty">Nehézségi szint:</label>
-                        <select id="difficulty">
-                            <option value="easy">Könnyű</option>
-                            <option value="medium" selected>Közepes</option>
-                            <option value="hard">Nehéz</option>
-                        </select>
-                    </div>
-                    <div class="setting-group">
-                        <label for="questionCount">Kérdések száma:</label>
-                        <input type="number" id="questionCount" value="10" min="1" max="50">
-                    </div>
-                </div>
-                <button class="btn btn-primary" id="startBtn">Indítás</button>
-            </section>
+<title>Matek Gyakorló - 7 évesnek</title>
 
-            // Kérdések megjelenítése
-            <section class="quiz-section" id="quizSection" style="display: none;">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <div class="progress-text" id="progressText">Kérdés 1 / 10</div>
-                
-                <div class="question-card" id="questionCard">
-                    <div class="question-header">
-                        <span class="question-number" id="questionNumber">1.</span>
-                        <span class="question-points" id="questionPoints">1 pont</span>
-                    </div>
-                    <div class="question-content" id="questionContent">
-                        <!-- Kérdés tartalma itt generálódik -->
-                    </div>
-                    <div class="answer-section">
-                        <label for="answerInput" class="visually-hidden">Válasz:</label>
-                        <input type="text" id="answerInput" class="answer-input" placeholder="Írd ide a válaszod..." autocomplete="off">
-                        <button class="btn btn-check" id="checkBtn">Ellenőrzés</button>
-                    </div>
-                    <div class="feedback" id="feedback"></div>
-                </div>
-                
-                <div class="navigation">
-                    <button class="btn btn-secondary" id="prevBtn" disabled>Előző</button>
-                    <button class="btn btn-primary" id="nextBtn">Következő</button>
-                </div>
-            </section>
+<style>
 
-            // Eredmények
-            <section class="results-section" id="resultsSection" style="display: none;">
-                <div class="results-header">
-                    <h2>Eredmények</h2>
-                    <button class="btn btn-secondary" id="restartBtn">Újrakezdés</button>
-                </div>
-                <div class="results-summary" id="resultsSummary">
-                    <!-- Összegzés itt jelenik meg -->
-                </div>
-                <div class="results-details" id="resultsDetails">
-                    <!-- Részletes eredmények itt jelennek meg -->
-                </div>
-            </section>
-        </main>
+    * {
+
+        box-sizing: border-box;
+
+        margin: 0;
+
+        padding: 0;
+
+    }
+
+    body {
+
+        font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+
+        min-height: 100vh;
+
+        padding: 20px;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: flex-start;
+
+    }
+
+    .container {
+
+        background: white;
+
+        border-radius: 20px;
+
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        padding: 30px;
+
+        max-width: 800px;
+
+        width: 100%;
+
+    }
+
+    h1 {
+
+        text-align: center;
+
+        color: #2c3e50;
+
+        margin-bottom: 20px;
+
+        font-size: 2.5rem;
+
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+
+    }
+
+    .settings {
+
+        display: flex;
+
+        justify-content: center;
+
+        gap: 15px;
+
+        margin-bottom: 30px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .settings label {
+
+        font-size: 1.3rem;
+
+        color: #34495e;
+
+        align-self: center;
+
+    }
+
+    .settings select {
+
+        font-size: 1.3rem;
+
+        padding: 10px 20px;
+
+        border-radius: 10px;
+
+        border: 2px solid #3498db;
+
+        background: white;
+
+        color: #2c3e50;
+
+        cursor: pointer;
+
+        font-family: inherit;
+
+    }
+
+    .problem-area {
+
+        margin-bottom: 30px;
+
+    }
+
+    .equation {
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        margin-bottom: 20px;
+
+        min-height: 100px;
+
+    }
+
+    .equation-part {
+
+        font-size: 3rem;
+
+        color: #2c3e50;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+    .drop-zone {
+
+        width: 80px;
+
+        height: 80px;
+
+        border: 3px dashed #3498db;
+
+        border-radius: 15px;
+
+        background: #ebf5fb;
+
+        transition: all 0.2s;
+
+        position: relative;
+
+    }
+
+    .drop-zone.drag-over {
+
+        border-color: #27ae60;
+
+        background: #e8f8f0;
+
+        transform: scale(1.05);
+
+    }
+
+    .drop-zone.filled {
+
+        border-style: solid;
+
+        border-color: #2c3e50;
+
+        background: white;
+
+    }
+
+    .drop-zone.correct {
+
+        animation: correctPulse 0.5s ease;
+
+        border-color: #27ae60;
+
+        background: #e8f8f0;
+
+    }
+
+    .drop-zone.incorrect {
+
+        animation: incorrectShake 0.5s ease;
+
+        border-color: #e74c3c;
+
+        background: #fdeaea;
+
+    }
+
+    @keyframes correctPulse {
+
+        0% { transform: scale(1); }
+
+        50% { transform: scale(1.1); }
+
+        100% { transform: scale(1); }
+
+    }
+
+    @keyframes incorrectShake {
+
+        0%, 100% { transform: translateX(0); }
+
+        20%, 60% { transform: translateX(-10px); }
+
+        40%, 80% { transform: translateX(10px); }
+
+    }
+
+    .feedback {
+
+        text-align: center;
+
+        font-size: 1.5rem;
+
+        min-height: 40px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .feedback.correct {
+
+        color: #27ae60;
+
+    }
+
+    .feedback.incorrect {
+
+        color: #e74c3c;
+
+    }
+
+    .btn {
+
+        display: block;
+
+        width: 100%;
+
+        max-width: 300px;
+
+        margin: 0 auto 15px;
+
+        padding: 15px;
+
+        font-size: 1.3rem;
+
+        font-family: inherit;
+
+        border: none;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        transition: transform 0.1s, box-shadow 0.1s;
+
+        font-weight: bold;
+
+    }
+
+    .btn:active {
+
+        transform: scale(0.98);
+
+    }
+
+    #checkBtn {
+
+        background: linear-gradient(135deg, #3498db, #2980b9);
+
+        color: white;
+
+        box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+
+    }
+
+    #checkBtn:hover {
+
+        box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+
+    }
+
+    #nextBtn {
+
+        background: linear-gradient(135deg, #27ae60, #219653);
+
+        color: white;
+
+        box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+
+        display: none;
+
+    }
+
+    #nextBtn:hover {
+
+        box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+
+    }
+
+    .number-pool {
+
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        padding: 20px;
+
+        background: #f8f9fa;
+
+        border-radius: 15px;
+
+        border: 2px solid #e0e6ed;
+
+    }
+
+    .number-tile {
+
+        width: 70px;
+
+        height: 70px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 2.5rem;
+
+        font-weight: bold;
+
+        color: #2c3e50;
+
+        background: white;
+
+        border: 2px solid #3498db;
+
+        border-radius: 15px;
+
+        cursor: grab;
+
+        user-select: none;
+
+        transition: all 0.2s;
+
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+
+    }
+
+    .number-tile:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2);
+
+        border-color: #2980b9;
+
+    }
+
+    .number-tile:active {
+
+        cursor: grabbing;
+
+        transform: translateY(0);
+
+    }
+
+    .number-tile.dragging {
+
+        opacity: 0.5;
+
+        cursor: grabbing;
+
+    }
+
+    .number-tile.selected {
+
+        border-color: #27ae60;
+
+        box-shadow: 0 0 0 3px #27ae60, 0 6px 12px rgba(39, 174, 96, 0.2);
+
+        transform: scale(1.05);
+
+    }
+
+    @media (max-width: 600px) {
+
+        .container {
+
+            padding: 20px;
+
+        }
+
+        h1 {
+
+            font-size: 2rem;
+
+        }
+
+        .equation-part {
+
+            font-size: 2.5rem;
+
+        }
+
+        .drop-zone {
+
+            width: 70px;
+
+            height: 70px;
+
+        }
+
+        .number-tile {
+
+            width: 60px;
+
+            height: 60px;
+
+            font-size: 2rem;
+
+        }
+
+        .btn {
+
+            font-size: 1.1rem;
+
+            padding: 12px;
+
+        }
+
+    }
+
+</style>
+
+
+
+
+
+<div class="container">
+
+    <h1>Matek Gyakorló</h1>
+
+    <div class="settings">
+
+        <label for="range">Számtartomány:</label>
+
+        <select id="range">
+
+            <option value="5">0 - 5</option>
+
+            <option value="10" selected>0 - 10</option>
+
+            <option value="20">0 - 20</option>
+
+        </select>
+
     </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <div class="problem-area">
+
+        <div class="equation" id="equation"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button id="checkBtn" class="btn">Ellenőrzés</button>
+
+        <button id="nextBtn" class="btn">Következő feladat</button>
+
+    </div>
+
+    <div class="number-pool" id="numberPool"></div>
+
+</div>
+
+
+
+<script>
+
+    // State
+
+    let currentProblem = null;
+
+    let draggedTile = null;
+
+    let selectedTile = null;
+
+    const maxNumSelect = document.getElementById('range');
+
+    const equationDiv = document.getElementById('equation');
+
+    const feedbackDiv = document.getElementById('feedback');
+
+    const checkBtn = document.getElementById('checkBtn');
+
+    const nextBtn = document.getElementById('nextBtn');
+
+    const numberPool = document.getElementById('numberPool');
+
+
+
+    // Initialize
+
+    function init() {
+
+        createNumberPool();
+
+        generateProblem();
+
+        setupEventListeners();
+
+    }
+
+
+
+    function setupEventListeners() {
+
+        maxNumSelect.addEventListener('change', () => {
+
+            createNumberPool();
+
+            generateProblem();
+
+        });
+
+        checkBtn.addEventListener('click', checkAnswer);
+
+        nextBtn.addEventListener('click', generateProblem);
+
+    }
+
+
+
+    // Number Pool
+
+    function createNumberPool() {
+
+        const maxNum = parseInt(maxNumSelect.value);
+
+        numberPool.innerHTML = '';
+
+        for (let i = 0; i <= maxNum; i++) {
+
+            const tile = document.createElement('div');
+
+            tile.className = 'number-tile';
+
+            tile.textContent = i;
+
+            tile.dataset.value = i;
+
+            tile.draggable = true;
+
+            // Drag events
+
+            tile.addEventListener('dragstart', handleDragStart);
+
+            tile.addEventListener('dragend', handleDragEnd);
+
+            // Click for touch/mouse selection
+
+            tile.addEventListener('click', handleTileClick);
+
+            numberPool.appendChild(tile);
+
+        }
+
+    }
+
+
+
+    // Problem Generation
+
+    function generateProblem() {
+
+        const maxNum = parseInt(maxNumSelect.value);
+
+        let problem;
+
+        do {
+
+            problem = generateRandomProblem(maxNum);
+
+        } while (!isValidProblem(problem, maxNum));
+
+        currentProblem = problem;
+
+        renderEquation(problem);
+
+        resetFeedback();
+
+    }
+
+
+
+    function generateRandomProblem(maxNum) {
+
+        const operation = Math.random() < 0.5 ? '+' : '-';
+
+        const missing = ['a', 'b', 'result'][Math.floor(Math.random() * 3)];
+
+        let a, b, result;
+
+
+
+        if (operation === '+') {
+
+            if (missing === 'result') {
+
+                a = randomInt(0, maxNum);
+
+                b = randomInt(0, maxNum - a);
+
+                result = a + b;
+
+            } else if (missing === 'a') {
+
+                b = randomInt(0, maxNum);
+
+                result = randomInt(b, maxNum);
+
+                a = result - b;
+
+            } else { // missing b
+
+                a = randomInt(0, maxNum);
+
+                result = randomInt(a, maxNum);
+
+                b = result - a;
+
+            }
+
+        } else { // subtraction
+
+            if (missing === 'result') {
+
+                a = randomInt(0, maxNum);
+
+                b = randomInt(0, a);
+
+                result = a - b;
+
+            } else if (missing === 'a') {
+
+                b = randomInt(0, maxNum);
+
+                result = randomInt(0, maxNum - b);
+
+                a = result + b;
+
+            } else { // missing b
+
+                a = randomInt(0, maxNum);
+
+                result = randomInt(0, a);
+
+                b = a - result;
+
+            }
+
+        }
+
+        return { a, b, result, operation, missing };
+
+    }
+
+
+
+    function isValidProblem(problem, maxNum) {
+
+        return problem.a >= 0 && problem.a <= maxNum &&
+
+               problem.b >= 0 && problem.b <= maxNum &&
+
+               problem.result >= 0 && problem.result <= maxNum;
+
+    }
+
+
+
+    function randomInt(min, max) {
+
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+
+    }
+
+
+
+    // Render Equation
+
+    function renderEquation(problem) {
+
+        equationDiv.innerHTML = '';
+
+        const parts = [
+
+            { key: 'a', value: problem.a, isMissing: problem.missing === 'a' },
+
+            { key: 'op', value: problem.operation, isMissing: false },
+
+            { key: 'b', value: problem.b, isMissing: problem.missing === 'b' },
+
+            { key: 'eq', value: '=', isMissing: false },
+
+            { key: 'result', value: problem.result, isMissing: problem.missing === 'result' }
+
+        ];
+
+
+
+        parts.forEach(part => {
+
+            const el = document.createElement('div');
+
+            el.className = 'equation-part';
+
+            if (part.isMissing) {
+
+                el.classList.add('drop-zone');
+
+                el.dataset.missing = part.key;
+
+                el.addEventListener('dragover', handleDragOver);
+
+                el.addEventListener('dragleave', handleDragLeave);
+
+                el.addEventListener('drop', handleDrop);
+
+                el.addEventListener('click', handleDropZoneClick);
+
+            } else {
+
+                el.textContent = part.value;
+
+            }
+
+            equationDiv.appendChild(el);
+
+        });
+
+    }
+
+
+
+    // Drag and Drop Handlers
+
+    function handleDragStart(e) {
+
+        draggedTile = e.target;
+
+        e.target.classList.add('dragging');
+
+        e.dataTransfer.setData('text/plain', e.target.dataset.value);
+
+    }
+
+
+
+    function handleDragEnd(e) {
+
+        e.target.classList.remove('dragging');
+
+        draggedTile = null;
+
+    }
+
+
+
+    function handleDragOver(e) {
+
+        e.preventDefault();
+
+        e.target.classList.add('drag-over');
+
+    }
+
+
+
+    function handleDragLeave(e) {
+
+        e.target.classList.remove('drag-over');
+
+    }
+
+
+
+    function handleDrop(e) {
+
+        e.preventDefault();
+
+        e.target.classList.remove('drag-over');
+
+        if (draggedTile) {
+
+            const value = draggedTile.dataset.value;
+
+            placeNumber(e.target, value);
+
+        }
+
+    }
+
+
+
+    // Click Handlers (for touch and alternative input)
+
+    function handleTileClick(e) {
+
+        if (selectedTile === e.target) {
+
+            e.target.classList.remove('selected');
+
+            selectedTile = null;
+
+        } else {
+
+            if (selectedTile) selectedTile.classList.remove('selected');
+
+            selectedTile = e.target;
+
+            e.target.classList.add('selected');
+
+        }
+
+    }
+
+
+
+    function handleDropZoneClick(e) {
+
+        if (selectedTile) {
+
+            const value = selectedTile.dataset.value;
+
+            placeNumber(e.target, value);
+
+            selectedTile.classList.remove('selected');
+
+            selectedTile = null;
+
+        }
+
+    }
+
+
+
+    function placeNumber(dropZone, value) {
+
+        dropZone.textContent = value;
+
+        dropZone.dataset.filled = value;
+
+        dropZone.classList.add('filled');
+
+    }
+
+
+
+    // Check Answer
+
+    function checkAnswer() {
+
+        const dropZone = document.querySelector('.drop-zone');
+
+        if (!dropZone) return;
+
+        const userAnswer = parseInt(dropZone.dataset.filled);
+
+        if (isNaN(userAnswer)) {
+
+            showFeedback('Előbb húzz be egy számot!', 'incorrect');
+
+            return;
+
+        }
+
+        const correctAnswer = getCorrectAnswer(currentProblem);
+
+        if (userAnswer === correctAnswer) {
+
+            showFeedback('Helyes! 🎉', 'correct');
+
+            dropZone.classList.add('correct');
+
+            checkBtn.style.display = 'none';
+
+            nextBtn.style.display = 'block';
+
+        } else {
+
+            showFeedback('Nem helyes, próbáld újra! 😊', 'incorrect');
+
+            dropZone.classList.add('incorrect');
+
+            setTimeout(() => dropZone.classList.remove('incorrect'), 500);
+
+        }
+
+    }
+
+
+
+    function getCorrectAnswer(problem) {
+
+        switch(problem.missing) {
+
+            case 'a': return problem.a;
+
+            case 'b': return problem.b;
+
+            case 'result': return problem.result;
+
+        }
+
+    }
+
+
+
+    function showFeedback(message, type) {
+
+        feedbackDiv.textContent = message;
+
+        feedbackDiv.className = 'feedback ' + type;
+
+    }
+
+
+
+    function resetFeedback() {
+
+        feedbackDiv.textContent = '';
+
+        feedbackDiv.className = 'feedback';
+
+        checkBtn.style.display = 'block';
+
+        nextBtn.style.display = 'none';
+
+    }
+
+
+
+    // Start
+
+    init();
+
+</script>
