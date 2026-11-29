@@ -536,7 +536,8 @@
 
     // Audio element for correct answer sound
 
-    const correctSound = new Audio('kitt1.wav');
+    const correctSound = new Audio('fanfare.mp3');
+    const NotcorrectSound = new Audio('failure.mp3');
 
 
 
@@ -1007,6 +1008,12 @@
             correctSound.currentTime = 0; // Rewind to start
 
             correctSound.play().catch(e => console.log('Audio play failed:', e));
+
+        }
+        else {
+            NotcorrectSound.currentTime = 0; // Rewind to start
+
+            NotcorrectSound.play().catch(e => console.log('Audio play failed:', e));
 
         }
 
