@@ -9,5 +9,5 @@ Különféle számtartományokat választhatunk (0-5, 0-10, 0-20) a tanulás szi
 Az egérmutató segítségével kell a számot a megfelelő helyre húzni, majd a program ellenőrzi és hangjelzést is ad.
 
 ## Képernyőkép
+![Screenshot](screenshot.png)
 
-<img width="829" height="622" alt="Screenshot_2026-11-29_15-42-35" src="https://github.com/user-attachments/assets/64f80e11-1d53-48de-a16c-d64eb5e31135" /> 
